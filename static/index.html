@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">مدرسي (Modarissi) - معلمك الذكي</title>
+    
+    <!-- Google Fonts: Cairo for Arabic, Inter for Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+    
+    <!-- Marked.js for markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+    
+    <!-- DOMPurify for sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* CSS Custom Properties - Light Theme (Default) */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-input: #f8fafc;
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-on-primary: #ffffff;
+            
+            --border: #e2e8f0;
+            --border-focus: #2563eb;
+            
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            
+            --radius: 16px;
+            --radius-lg: 20px;
+            --radius-sm: 10px;
+            --radius-xl: 24px;
+            
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --max-width: 900px;
+            
+            --font-ar: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e3a5f;
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            --accent: #fbbf24;
+            --accent-light: #45300a;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: #1e293b;
+            --bg-input: #1e293b;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --text-on-primary: #0f172a;
+            
+            --border: #334155;
+            --border-focus: #3b82f6;
+            
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.4), 0 2px 4px -2px rgba(0,0,0,0.3);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.4), 0 8px 10px -6px rgba(0,0,0,0.3);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        
+        /* RTL Font */
+        [dir="rtl"] body {
+            font-family: var(--font-ar);
+        }
+        
+        /* LTR Font */
+        [dir="ltr"] body {
+            font-family: var(--font-en);
+        }
+        
+        body {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+        
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: scale(1.02);
+        }
+        
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .theme-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .theme-toggle .sun-icon {
+            display: none;
+        }
+        
+        [data-theme="dark"] .theme-toggle .moon-icon {
+            display: none;
+        }
+        
+        [data-theme="dark"] .theme-toggle .sun-icon {
+            display: block;
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            position: relative;
+        }
+        
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        
+        .lang-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+        
+        .lang-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            min-width: 150px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: var(--transition);
+            z-index: 200;
+            overflow: hidden;
+        }
+        
+        [dir="ltr"] .lang-dropdown {
+            right: auto;
+            left: 0;
+        }
+        
+        .lang-switcher:hover .lang-dropdown,
+        .lang-switcher:focus-within .lang-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 16px;
+            background: none;
+            border: none;
+            text-align: right;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        
+        [dir="ltr"] .lang-option {
+            text-align: left;
+        }
+        
+        .lang-option:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        .lang-option.active {
+            color: var(--primary);
+            font-weight: 600;
+            background: var(--primary-light);
+        }
+        
+        .lang-flag {
+            width: 26px;
+            height: 19px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+        
+        /* Main Chat Area */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: var(--max-width);
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 20px 120px; /* Extra bottom padding for footer */
+        }
+        
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            padding: 4px 4px 24px;
+            min-height: 400px;
+        }
+        
+        /* Message Bubbles */
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: fadeInUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 88%;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        
+        .message.assistant {
+            align-self: flex-start;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .message.user .message-avatar {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .message-avatar svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .message-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid var(--border);
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+        
+        .message.user .message-content {
+            background: var(--primary-gradient);
+            color: var(--text-on-primary);
+            border-bottom-right-radius: 6px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .message.assistant .message-content {
+            border-bottom-left-radius: 6px;
+        }
+        
+        .message-text {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+        
+        .message.user .message-text {
+            color: var(--text-on-primary);
+        }
+        
+        /* Markdown styling */
+        .message-text h1, .message-text h2, .message-text h3 {
+            margin: 14px 0 10px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        
+        .message-text h1 { font-size: 1.5rem; }
+        .message-text h2 { font-size: 1.3rem; }
+        .message-text h3 { font-size: 1.15rem; }
+        
+        .message-text p { margin: 10px 0; }
+        .message-text ul, .message-text ol { margin: 10px 0; padding-right: 26px; }
+        [dir="ltr"] .message-text ul, [dir="ltr"] .message-text ol { padding-right: 0; padding-left: 26px; }
+        .message-text li { margin: 6px 0; }
+        .message-text code {
+            font-family: "SF Mono", "Fira Code", monospace;
+            font-size: 0.875em;
+            background: var(--bg-tertiary);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .message.user .message-text code {
+            background: rgba(255,255,255,0.2);
+        }
+        .message-text pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            margin: 14px 0;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        .message-text pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+            font-size: inherit;
+        }
+        .message-text blockquote {
+            border-right: 4px solid var(--primary);
+            padding-right: 14px;
+            margin: 14px 0;
+            color: var(--text-secondary);
+            font-style: italic;
+            background: var(--bg-tertiary);
+            padding: 12px 14px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+        [dir="ltr"] .message-text blockquote {
+            border-right: none;
+            border-left: 4px solid var(--primary);
+            padding-right: 0;
+            padding-left: 14px;
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        }
+        .message-text a {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .message.user .message-text a {
+            color: #93c5fd;
+        }
+        .message-text table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.9rem;
+        }
+        .message-text th, .message-text td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: right;
+        }
+        [dir="ltr"] .message-text th, [dir="ltr"] .message-text td {
+            text-align: left;
+        }
+        .message-text th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+        }
+        .message-text hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 18px 0;
+        }
+        
+        /* KaTeX math */
+        .katex {
+            font-size: 1.1em !important;
+        }
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        
+        /* Sources */
+        .sources {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .message.user .sources {
+            border-top-color: rgba(255,255,255,0.2);
+        }
+        
+        .sources-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        
+        .message.user .sources-label {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .source-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            transition: var(--transition);
+        }
+        
+        .source-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .message.user .source-item {
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .message.user .source-item:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        
+        .source-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .typing-dots span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        /* Empty State - New Design with Quick Start Cards */
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state-icon {
+            width: 96px;
+            height: 96px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-lg);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .empty-state-icon svg {
+            width: 44px;
+            height: 44px;
+        }
+        
+        .empty-state h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .empty-state .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            line-height: 1.8;
+            margin-bottom: 36px;
+        }
+        
+        .quick-starts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+        
+        .quick-start-card {
+            flex: 1;
+            min-width: 160px;
+            max-width: 200px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .quick-start-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .quick-start-card:active {
+            transform: translateY(-2px);
+        }
+        
+        .quick-start-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            color: var(--primary);
+        }
+        
+        .quick-start-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .quick-start-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .quick-start-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        /* Input Area */
+        .input-area {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 18px 24px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+        
+        .input-wrapper {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        
+        .image-preview {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .image-preview-item {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-preview-remove {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .image-preview-remove:hover {
+            background: #ef4444;
+            transform: scale(1.1);
+        }
+        
+        .image-preview-remove svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        
+        .input-field-wrapper {
+            flex: 1;
+            position: relative;
+        }
+        
+        .input-field {
+            width: 100%;
+            min-height: 56px;
+            max-height: 180px;
+            padding: 14px 18px;
+            padding-right: 56px; /* Space for image button */
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            background: var(--bg-input);
+            resize: none;
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+        
+        [dir="ltr"] .input-field {
+            padding-right: 18px;
+            padding-left: 56px;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+        
+        .input-field::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .input-actions {
+            display: flex;
+            gap: 6px;
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+        }
+        
+        [dir="ltr"] .input-actions {
+            right: auto;
+            left: 8px;
+        }
+        
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .icon-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .icon-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .send-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius);
+            border: none;
+            background: var(--primary-gradient);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .send-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .send-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Footer - Developer Contact */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 12px 24px;
+            z-index: 40;
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+        
+        .footer-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .footer-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-underline-offset: 2px;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+            color: var(--primary-hover);
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .top-bar {
+                padding: 0 16px;
+                height: 60px;
+            }
+            
+            .logo span {
+                display: none;
+            }
+            
+            .chat-container {
+                padding: 20px 14px 140px;
+            }
+            
+            .message {
+                max-width: 92%;
+            }
+            
+            .input-area {
+                padding: 14px 16px;
+            }
+            
+            .send-btn {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .input-field {
+                min-height: 52px;
+            }
+            
+            .quick-start-card {
+                min-width: 140px;
+                max-width: 100%;
+            }
+            
+            .footer {
+                padding: 10px 16px;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+        
+        /* Focus visible */
+        .lang-btn:focus-visible,
+        .lang-option:focus-visible,
+        .icon-btn:focus-visible,
+        .send-btn:focus-visible,
+        .input-field:focus-visible,
+        .theme-toggle:focus-visible,
+        .footer-link:focus-visible,
+        .quick-start-card:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* RTL message adjustments */
+        [dir="rtl"] .message.assistant .message-content {
+            border-bottom-right-radius: var(--radius-lg);
+            border-bottom-left-radius: 6px;
+        }
+        
+        [dir="ltr"] .message.assistant .message-content {
+            border-bottom-left-radius: var(--radius-lg);
+            border-bottom-right-radius: 6px;
+        }
+        
+        [dir="rtl"] .message.user .message-content {
+            border-bottom-right-radius: 6px;
+            border-bottom-left-radius: var(--radius-lg);
+        }
+        
+        [dir="ltr"] .message.user .message-content {
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: var(--radius-lg);
+        }
+        
+        /* Selection */
+        ::selection {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar" role="banner">
+        <div class="top-bar-left">
+            <a href="/" class="logo" aria-label="مدرسي - الصفحة الرئيسية">
+                <div class="logo-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <span data-i18n="logo">مدرسي</span>
+            </a>
+        </div>
+        <div class="top-bar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الداكن/الفاتح" title="تبديل المظهر">
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+            <div class="lang-switcher">
+                <button class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="اختر اللغة">
+                    <span class="current-lang-flag" aria-hidden="true">🇸🇦</span>
+                    <span class="current-lang-text" data-i18n="lang_ar">العربية</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+                <div class="lang-dropdown" role="listbox" aria-label="اللغات المتاحة">
+                    <button class="lang-option active" data-lang="ar" role="option" aria-selected="true">
+                        <img class="lang-flag" src="https://flagcdn.com/w20/sa.png" alt="" aria-hidden="true">
+                        <span data-i18n="lang_ar">العربية</span>
+                    </button>
+                    <button class="lang-option" data-lang="fr" role="option" aria-selected="false">
+                        <img class="lang-flag" src="https://flagcdn.com/w20/fr.png" alt="" aria-hidden="true">
+                        <span data-i18n="lang_fr">Français</span>
+                    </button>
+                    <button class="lang-option" data-lang="en" role="option" aria-selected="false">
+                        <img class="lang-flag" src="https://flagcdn.com/w20/gb.png" alt="" aria-hidden="true">
+                        <span data-i18n="lang_en">English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Chat Area -->
+    <main class="chat-container" role="main">
+        <div class="messages" id="messages" aria-live="polite" aria-label="محادثة">
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h2 data-i18n="welcome_title">مرحباً بك في مدرسي</h2>
+                <p class="subtitle" data-i18n="welcome_subtitle">معلمك الذكي الذي يرافقك في رحلتك التعليمية. اسأل، صوّر، وتعلّم بثقة.</p>
+                
+                <div class="quick-starts" role="list" aria-label="اقتراحات للبدء السريع">
+                    <button class="quick-start-card" data-quick="explain" role="listitem" tabindex="0" aria-label="اشرح لي درساً">
+                        <div class="quick-start-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        </div>
+                        <h3 data-i18n="quick_explain">شرح درس</h3>
+                        <p data-i18n="quick_explain_desc">أفهم أي مفهوم بسهولة</p>
+                    </button>
+                    <button class="quick-start-card" data-quick="solve" role="listitem" tabindex="0" aria-label="حل تمرين خطوة بخطوة">
+                        <div class="quick-start-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </div>
+                        <h3 data-i18n="quick_solve">حل تمرين</h3>
+                        <p data-i18n="quick_solve_desc">خطوة بخطوة مع التفاصيل</p>
+                    </button>
+                    <button class="quick-start-card" data-quick="exam" role="listitem" tabindex="0" aria-label="الاستعداد للامتحان">
+                        <div class="quick-start-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <h3 data-i18n="quick_exam">الامتحان</h3>
+                        <p data-i18n="quick_exam_desc">مراجعة ونماذج أسئلة</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Typing Indicator (hidden by default) -->
+        <div class="typing-indicator" id="typingIndicator" style="display: none;" aria-live="polite" aria-label="جاري الكتابة">
+            <div class="typing-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span data-i18n="typing">مدرسي يفكر...</span>
+        </div>
+    </main>
+    
+    <!-- Input Area -->
+    <div class="input-area" role="contentinfo" aria-label="منطقة إدخال الرسالة">
+        <div class="input-wrapper">
+            <div class="image-preview" id="imagePreview" aria-label="معاينة الصور المرفقة"></div>
+            <div class="input-row">
+                <div class="input-field-wrapper">
+                    <textarea 
+                        class="input-field" 
+                        id="messageInput" 
+                        placeholder="اكتب سؤالك هنا..."
+                        data-i18n-placeholder="placeholder"
+                        rows="1"
+                        aria-label="رسالتك"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="icon-btn" id="imageBtn" aria-label="إرفاق صورة" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;" aria-hidden="true">
+                </div>
+                <button class="send-btn" id="sendBtn" aria-label="إرسال" type="button" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer - Developer Contact -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <span data-i18n="footer_text">إذا واجهتك مشكلة تواصل مع المطور: </span>
+            <a href="https://youssefelkadaoui.site" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer_link">youssefelkadaoui.site</a>
+        </div>
+    </footer>
+    
+    <!-- Language translations -->
+    <script>
+        const translations = {
+            ar: {
+                title: "مدرسي (Modarissi) - معلمك الذكي",
+                logo: "مدرسي",
+                lang_ar: "العربية",
+                lang_fr: "Français",
+                lang_en: "English",
+                welcome_title: "مرحباً بك في مدرسي",
+                welcome_subtitle: "معلمك الذكي الذي يرافقك في رحلتك التعليمية. اسأل، صوّر، وتعلّم بثقة.",
+                quick_explain: "شرح درس",
+                quick_explain_desc: "أفهم أي مفهوم بسهولة",
+                quick_solve: "حل تمرين",
+                quick_solve_desc: "خطوة بخطوة مع التفاصيل",
+                quick_exam: "الامتحان",
+                quick_exam_desc: "مراجعة ونماذج أسئلة",
+                placeholder: "اكتب سؤالك هنا...",
+                typing: "مدرسي يفكر...",
+                footer_text: "إذا واجهتك مشكلة تواصل مع المطور: ",
+                footer_link: "youssefelkadaoui.site",
+                sources_label: "المصادر المستخدمة:",
+                error_rate_limit: "عذراً، لقد تجاوزت حد الطلبات. يرجى المحاولة لاحقاً.",
+                error_generic: "حدث خطأ. يرجى المحاولة مرة أخرى.",
+                error_image: "خطأ في معالجة الصورة. يرجى المحاولة مرة أخرى."
+            },
+            fr: {
+                title: "Modarissi - Votre Tuteur IA",
+                logo: "Modarissi",
+                lang_ar: "العربية",
+                lang_fr: "Français",
+                lang_en: "English",
+                welcome_title: "Bienvenue dans Modarissi",
+                welcome_subtitle: "Votre tuteur intelligent qui vous accompagne dans votre parcours d'apprentissage. Posez des questions, prenez des photos, et apprenez en confiance.",
+                quick_explain: "Expliquer une leçon",
+                quick_explain_desc: "Comprendre n'importe quel concept facilement",
+                quick_solve: "Résoudre un exercice",
+                quick_solve_desc: "Étape par étape avec détails",
+                quick_exam: "Préparer l'examen",
+                quick_exam_desc: "Révision et modèles de questions",
+                placeholder: "Écrivez votre question ici...",
+                typing: "Modarissi réfléchit...",
+                footer_text: "Si vous rencontrez un problème, contactez le développeur : ",
+                footer_link: "youssefelkadaoui.site",
+                sources_label: "Sources utilisées :",
+                error_rate_limit: "Désolé, vous avez dépassé la limite de requêtes. Veuillez réessayer plus tard.",
+                error_generic: "Une erreur s'est produite. Veuillez réessayer.",
+                error_image: "Erreur lors du traitement de l'image. Veuillez réessayer."
+            },
+            en: {
+                title: "Modarissi - Your Smart AI Tutor",
+                logo: "Modarissi",
+                lang_ar: "العربية",
+                lang_fr: "Français",
+                lang_en: "English",
+                welcome_title: "Welcome to Modarissi",
+                welcome_subtitle: "Your smart AI tutor accompanying you on your learning journey. Ask, snap, and learn with confidence.",
+                quick_explain: "Explain a Lesson",
+                quick_explain_desc: "Understand any concept easily",
+                quick_solve: "Solve an Exercise",
+                quick_solve_desc: "Step by step with details",
+                quick_exam: "Exam Prep",
+                quick_exam_desc: "Review and practice questions",
+                placeholder: "Type your question here...",
+                typing: "Modarissi is thinking...",
+                footer_text: "If you face any issue, contact the developer: ",
+                footer_link: "youssefelkadaoui.site",
+                sources_label: "Sources used:",
+                error_rate_limit: "Sorry, you've exceeded the rate limit. Please try again later.",
+                error_generic: "An error occurred. Please try again.",
+                error_image: "Error processing image. Please try again."
+            }
+        };
+        
+        let currentLang = 'ar';
+        let currentTheme = 'light';
+        let isWaiting = false;
+        
+        // DOM Elements
+        const messagesEl = document.getElementById('messages');
+        const emptyStateEl = document.getElementById('emptyState');
+        const typingIndicatorEl = document.getElementById('typingIndicator');
+        const messageInputEl = document.getElementById('messageInput');
+        const sendBtnEl = document.getElementById('sendBtn');
+        const imageBtnEl = document.getElementById('imageBtn');
+        const imageInputEl = document.getElementById('imageInput');
+        const imagePreviewEl = document.getElementById('imagePreview');
+        const langOptions = document.querySelectorAll('.lang-option');
+        const currentLangFlag = document.querySelector('.current-lang-flag');
+        const currentLangText = document.querySelector('.current-lang-text');
+        const themeToggleEl = document.getElementById('themeToggle');
+        const quickStartCards = document.querySelectorAll('.quick-start-card');
+        
+        let attachedImage = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+            
+            applyLanguage(currentLang);
+            setupEventListeners();
+            autoResizeTextarea();
+        });
+        
+        function setupEventListeners() {
+            // Theme toggle
+            themeToggleEl.addEventListener('click', () => {
+                setTheme(currentTheme === 'light' ? 'dark' : 'light');
+            });
+            
+            // Send message
+            sendBtnEl.addEventListener('click', sendMessage);
+            messageInputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Image upload
+            imageBtnEl.addEventListener('click', () => imageInputEl.click());
+            imageInputEl.addEventListener('change', handleImageSelect);
+            
+            // Drag and drop
+            const dropZone = document.querySelector('.input-field-wrapper');
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.style.borderColor = 'var(--primary)';
+            });
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.style.borderColor = 'var(--border)';
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.style.borderColor = 'var(--border)';
+                if (e.dataTransfer.files.length) {
+                    handleImageFile(e.dataTransfer.files[0]);
+                }
+            });
+            
+            // Language switcher
+            langOptions.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    const lang = opt.dataset.lang;
+                    setLanguage(lang);
+                });
+            });
+            
+            // Quick start cards
+            quickStartCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const quickType = card.dataset.quick;
+                    handleQuickStart(quickType);
+                });
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const quickType = card.dataset.quick;
+                        handleQuickStart(quickType);
+                    }
+                });
+            });
+            
+            // Close dropdown on outside click
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.lang-switcher')) {
+                    document.querySelector('.lang-btn').setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+        
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+        
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key]) el.textContent = t[key];
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (t[key]) el.placeholder = t[key];
+            });
+            
+            // Update current language display
+            const flags = { ar: '🇸🇦', fr: '🇫🇷', en: '🇬🇧' };
+            const names = { ar: t.lang_ar, fr: t.lang_fr, en: t.lang_en };
+            currentLangFlag.textContent = flags[lang];
+            currentLangText.textContent = names[lang];
+            
+            // Update active state
+            langOptions.forEach(opt => {
+                const isActive = opt.dataset.lang === lang;
+                opt.classList.toggle('active', isActive);
+                opt.setAttribute('aria-selected', isActive);
+            });
+            
+            currentLang = lang;
+        }
+        
+        function setLanguage(lang) {
+            applyLanguage(lang);
+            document.querySelector('.lang-btn').setAttribute('aria-expanded', 'false');
+        }
+        
+        function autoResizeTextarea() {
+            messageInputEl.addEventListener('input', () => {
+                messageInputEl.style.height = 'auto';
+                messageInputEl.style.height = Math.min(messageInputEl.scrollHeight, 180) + 'px';
+                updateSendButton();
+            });
+        }
+        
+        function updateSendButton() {
+            const hasText = messageInputEl.value.trim().length > 0;
+            sendBtnEl.disabled = !hasText || isWaiting;
+        }
+        
+        function handleImageSelect(e) {
+            if (e.target.files.length) {
+                handleImageFile(e.target.files[0]);
+            }
+            e.target.value = '';
+        }
+        
+        function handleImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert(translations[currentLang].error_image);
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                alert(translations[currentLang].error_image);
+                return;
+            }
+            
+            attachedImage = file;
+            renderImagePreview();
+            updateSendButton();
+        }
+        
+        function renderImagePreview() {
+            if (!attachedImage) {
+                imagePreviewEl.innerHTML = '';
+                return;
+            }
+            
+            const url = URL.createObjectURL(attachedImage);
+            imagePreviewEl.innerHTML = `
+                <div class="image-preview-item">
+                    <img src="${url}" alt="معاينة الصورة المرفقة">
+                    <button class="image-preview-remove" aria-label="إزالة الصورة" onclick="removeImage()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            `;
+        }
+        
+        function removeImage() {
+            if (attachedImage) {
+                URL.revokeObjectURL(attachedImage);
+            }
+            attachedImage = null;
+            imagePreviewEl.innerHTML = '';
+            imageInputEl.value = '';
+            updateSendButton();
+        }
+        
+        function handleQuickStart(type) {
+            const prompts = {
+                ar: {
+                    explain: "هل يمكنك شرح درس الدوال بطريقة بسيطة؟",
+                    solve: "لدي تمرين في الرياضيات أريد حله خطوة بخطوة، هل يمكنك مساعدتي؟",
+                    exam: "أريد الاستعداد لامتحان الرياضيات، ما هي أهم المواضيع التي يجب مراجعتها؟"
+                },
+                fr: {
+                    explain: "Peux-tu m'expliquer la leçon sur les fonctions de manière simple ?",
+                    solve: "J'ai un exercice de maths à résoudre étape par étape, peux-tu m'aider ?",
+                    exam: "Je veux me préparer pour l'examen de maths, quels sont les sujets les plus importants à réviser ?"
+                },
+                en: {
+                    explain: "Can you explain the lesson on functions in a simple way?",
+                    solve: "I have a math exercise to solve step by step, can you help me?",
+                    exam: "I want to prepare for the math exam, what are the most important topics to review?"
+                }
+            };
+            
+            const prompt = prompts[currentLang][type];
+            messageInputEl.value = prompt;
+            messageInputEl.style.height = 'auto';
+            messageInputEl.style.height = Math.min(messageInputEl.scrollHeight, 180) + 'px';
+            updateSendButton();
+            messageInputEl.focus();
+            sendMessage();
+        }
+        
+        async function sendMessage() {
+            const text = messageInputEl.value.trim();
+            if (!text && !attachedImage) return;
+            if (isWaiting) return;
+            
+            // Hide empty state
+            emptyStateEl.style.display = 'none';
+            
+            // Add user message
+            addMessage(text, 'user', attachedImage ? URL.createObjectURL(attachedImage) : null);
+            
+            // Clear input
+            messageInputEl.value = '';
+            messageInputEl.style.height = 'auto';
+            const imageToSend = attachedImage;
+            removeImage();
+            
+            // Show typing
+            isWaiting = true;
+            sendBtnEl.disabled = true;
+            typingIndicatorEl.style.display = 'flex';
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            
+            try {
+                const formData = new FormData();
+                formData.append('message', text);
+                formData.append('language', currentLang);
+                if (imageToSend) {
+                    formData.append('image', imageToSend);
+                }
+                
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Hide typing
+                typingIndicatorEl.style.display = 'none';
+                
+                // Add assistant message
+                addMessage(data.answer, 'assistant', null, data.sources, data.used_rag);
+                
+            } catch (error) {
+                typingIndicatorEl.style.display = 'none';
+                const t = translations[currentLang];
+                let errorMsg = t.error_generic;
+                if (error.message.includes('429') || error.message.includes('quota')) {
+                    errorMsg = t.error_rate_limit;
+                }
+                addMessage(errorMsg, 'assistant');
+                console.error('Chat error:', error);
+            } finally {
+                isWaiting = false;
+                updateSendButton();
+                messageInputEl.focus();
+            }
+        }
+        
+        function addMessage(text, role, imageUrl = null, sources = [], usedRag = false) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${role}`;
+            
+            const avatarIcon = role === 'user' 
+                ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+                : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>';
+            
+            // Render markdown with marked.js
+            const htmlContent = marked.parse(text, { 
+                async: false,
+                breaks: true,
+                gfm: true
+            });
+            
+            // Sanitize with DOMPurify
+            const cleanHtml = DOMPurify.sanitize(htmlContent);
+            
+            let imageHtml = '';
+            if (imageUrl && role === 'user') {
+                imageHtml = `<div style="margin-bottom: 10px; border-radius: 10px; overflow: hidden; max-width: 220px;"><img src="${imageUrl}" alt="صورة مرفقة" style="width: 100%; height: auto; display: block;"></div>`;
+            }
+            
+            let sourcesHtml = '';
+            if (sources.length > 0) {
+                const t = translations[currentLang];
+                sourcesHtml = `
+                    <div class="sources">
+                        <div class="sources-label">${t.sources_label}</div>
+                        ${sources.map(s => `
+                            <div class="source-item">
+                                <svg class="source-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                <span>${s.source}${s.page ? ` - الصفحة ${s.page}` : ''}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            msgDiv.innerHTML = `
+                <div class="message-avatar" aria-hidden="true">${avatarIcon}</div>
+                <div class="message-content">
+                    ${imageHtml}
+                    <div class="message-text">${cleanHtml}</div>
+                    ${sourcesHtml}
+                </div>
+            `;
+            
+            messagesEl.appendChild(msgDiv);
+            
+            // Render math with KaTeX
+            renderMathInElement(msgDiv, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError: false
+            });
+            
+            // Scroll to bottom
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+        
+        // Make removeImage globally accessible
+        window.removeImage = removeImage;
+    </script>
+</body>
+</html>
